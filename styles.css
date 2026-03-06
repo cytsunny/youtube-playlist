@@ -157,6 +157,26 @@ body {
     margin-top: 10px;
 }
 
+/* Nav Buttons */
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+    padding: 10px 15px;
+    background: #fafafa;
+    border: 1px solid #ddd;
+    border-top: none;
+}
+
+.nav-buttons .pure-button {
+    flex: 1;
+}
+
+.nav-buttons .pure-button:disabled {
+    background: #999;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
 /* Responsive Design */
 @media (max-width: 1024px) {
     .video-container {

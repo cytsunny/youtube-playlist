@@ -37,6 +37,7 @@ updateButton.addEventListener("click", function (event) {
   }
   currentId = 0;
   updatePlayList();
+  updateNavButtons();
   player.loadVideoById({
     videoId: playList[currentId].videoId,
     startSeconds: playList[currentId].start,
@@ -81,6 +82,7 @@ function onYouTubeIframeAPIReady() {
       onStateChange: videoPlay,
     },
   });
+  updateNavButtons();
 }
 
 let debouncing = false;
@@ -109,8 +111,36 @@ function videoPlay(event) {
       });
     }
     updatePlayList();
+    updateNavButtons();
   }
 }
+
+let prevButton = document.getElementById("prev-button");
+let nextButton = document.getElementById("next-button");
+
+function updateNavButtons() {
+  prevButton.disabled = currentId <= 0;
+  nextButton.disabled = currentId >= playList.length - 1;
+}
+
+function navigateTo(id) {
+  currentId = id;
+  player.loadVideoById({
+    videoId: playList[currentId].videoId,
+    startSeconds: playList[currentId].start,
+    endSeconds: playList[currentId].end,
+  });
+  updatePlayList();
+  updateNavButtons();
+}
+
+prevButton.addEventListener("click", function () {
+  if (currentId > 0) navigateTo(currentId - 1);
+});
+
+nextButton.addEventListener("click", function () {
+  if (currentId < playList.length - 1) navigateTo(currentId + 1);
+});
 
 const addForm = document.getElementById("add-form");
 addForm.addEventListener("submit", function (event) {
